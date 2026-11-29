@@ -69,11 +69,38 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
   .scr{width:min((100vh - 190px)*.5625,560px);width:min((100dvh - 190px)*.5625,560px)}
   .btns{flex-direction:column-reverse}
 }
+/* telefono: schermo di gioco il più grande possibile */
+.top{display:none}
+@media (hover:none) and (pointer:coarse){
+  html,body{overscroll-behavior:none}
+  body{min-height:100dvh;align-items:center;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+  .top{grid-area:top;display:flex;align-items:center;gap:8px}
+  .top .p{min-height:40px;font-size:8px}
+  .top .tt{flex:1;text-align:center;font-size:9px;line-height:1.3;color:#e3fff8;text-shadow:0 0 6px var(--glow)}
+  .cab{grid-template-areas:"top top" "scr scr" "dpad btns";gap:8px 14px}
+  .mq,.hint{display:none}
+  .scr{width:min(94vw - 36px,(100vh - 270px)*.5625,480px);width:min(94vw - 36px,(100dvh - 270px)*.5625,480px)}
+  html.nopad .cab{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "scr";gap:6px;padding:6px;border-radius:14px}
+  html.nopad .dpad,html.nopad .btns{display:none}
+  html.nopad .scr{padding:4px;border-radius:12px;width:min(100vw - 24px,(100vh - 78px)*.5625);width:min(100vw - 24px,(100dvh - 78px)*.5625)}
+}
+@media (hover:none) and (pointer:coarse) and (orientation:landscape){
+  .cab{grid-template-columns:auto auto auto;grid-template-areas:"top top top" "dpad scr btns"}
+  .scr{width:min((100vh - 70px)*.5625,46vw);width:min((100dvh - 70px)*.5625,46vw)}
+  html.nopad .scr{width:min((100vh - 64px)*.5625,90vw);width:min((100dvh - 64px)*.5625,90vw)}
+  .top .tt{font-size:0}.top .tt::after{content:'GIOCA IN VERTICALE';font-size:9px;color:#ffc94a}
+}
 @media (max-width:360px){.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.a{width:60px;height:60px}}
 </style>
 </head>
 <body>
 <main class="cab">
+  <div class="top">
+    <button class="p" type="button" id="tpause">II PAUSA</button>
+    <span class="tt" id="ttl">BIOGLOW SHAMAN</span>
+    <button class="p" type="button" data-act="mute" aria-pressed="false">AUDIO</button>
+    <button class="p" type="button" id="tpad" aria-pressed="false">PAD</button>
+  </div>
   <div class="mq" aria-hidden="true">BIOGLOW SHAMAN<small>POLARIS</small></div>
   <div class="scr"><div class="crt"><canvas id="cv" aria-label="Schermo di gioco Bioglow Shaman: Polaris" role="img"></canvas>
     <form id="nickui" hidden autocomplete="off">
@@ -105,7 +132,7 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 <script>
 {
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-const W=288,H=512,S=2;cv.width=W*S;cv.height=H*S;
+const W=288,H=512,S=(matchMedia('(hover:none)').matches&&devicePixelRatio>=2)?3:2;cv.width=W*S;cv.height=H*S;
 const F="'Press Start 2P',monospace";
 const TOUCH=matchMedia('(hover:none)').matches;
 const homeImg=new Image();let homeOk=false;homeImg.onload=()=>{homeOk=true};homeImg.src='home.jpg';
@@ -129,7 +156,7 @@ function setPlayer(p){player=p;guest=!p;jset('bsp_cur',p?p.id:'');if(p){profiles
 async function flushPending(){const q=jget('bsp_pending',[]);if(!q.length)return;const left=[];for(const it of q){try{await rpc('submit_score',{p_id:it.id,p_secret:it.secret,p_level:it.level,p_score:it.score})}catch(e){if(!e.server)left.push(it)}}jset('bsp_pending',left)}
 function submitScore(res,level,score){if(!player||score<=0){res.net=player?'':'OSPITE';return}const it={id:player.id,secret:player.secret,level,score};res.net='INVIO...';
   rpc('submit_score',{p_id:it.id,p_secret:it.secret,p_level:level,p_score:score}).then(r=>{res.net='TOT '+pad(r.total,6);flushPending()})
-  .catch(e=>{if(e.server){res.net='NON SALVATO'}else{res.net='IN ATTESA DI RETE';const q=jget('bsp_pending',[]);q.push(it);jset('bsp_pending',q.slice(-40))}})}
+  .catch(e=>{if(e.message==='BAD_PLAYER'){profiles=profiles.filter(q=>q.id!==it.id);jset('bsp_profiles',profiles);if(player&&player.id===it.id){player=null;guest=false;jset('bsp_cur','')}res.net='NICK DA RIFARE'}else if(e.server){res.net='NON SALVATO'}else{res.net='IN ATTESA DI RETE';const q=jget('bsp_pending',[]);q.push(it);jset('bsp_pending',q.slice(-40))}})}
 flushPending();
 
 /* ---------- sprite ---------- */
@@ -679,6 +706,13 @@ function end(win){
 }
 function musicStop(){mStep=0}
 
+/* ---------- barra superiore (telefono) ---------- */
+document.getElementById('tpause').addEventListener('click',()=>{if(scene==='play'||scene==='pause')act('pause')});
+const tpad=document.getElementById('tpad');
+function setPad(on){document.documentElement.classList.toggle('nopad',!on);tpad.setAttribute('aria-pressed',on);tpad.textContent=on?'NO PAD':'PAD';try{localStorage.setItem('bsp_pad',on?'1':'0')}catch(e){}}
+tpad.addEventListener('click',()=>setPad(document.documentElement.classList.contains('nopad')));
+if(TOUCH){let on=false;try{on=localStorage.getItem('bsp_pad')==='1'}catch(e){}setPad(on)}
+
 /* ---------- nickname ---------- */
 const nui=document.getElementById('nickui'),nin=document.getElementById('nick'),nerr=document.getElementById('nerr'),nok=document.getElementById('nok'),nrec=document.getElementById('nrecent'),nrl=document.getElementById('nrl');
 const NERR={NICK_TAKEN:'NICKNAME GIÀ USATO DA QUALCUN ALTRO: SCEGLINE UN ALTRO',NICK_BANNED:'NICKNAME NON ADATTO: SCEGLINE UN ALTRO',NICK_FORMAT:'DA 3 A 12 CARATTERI: LETTERE, NUMERI E _'};
@@ -709,7 +743,7 @@ function menuInput(a,onPick){if(a==='up'||a==='left'){menu.sel=(menu.sel+menu.it
 function pick(it){if(it==='CONTINUA'){scene='play'}else if(it==='RIGIOCA'||it==='RIPROVA'||it==='RICOMINCIA'){startLevel()}else if(it.startsWith('LIVELLO ')){cur=+it.slice(8);mapSel=cur-1;scene='brief';sfx.start()}else if(it==='MAPPA'){scene='map';mapSel=cur-1;sfx.move()}else if(it==='HOME'){scene='home';sfx.move()}}
 function act(a){
   ac();
-  if(a==='mute'){muted=!muted;const b=document.getElementById('mute');b.setAttribute('aria-pressed',muted);b.textContent=muted?'MUTO':'AUDIO';return}
+  if(a==='mute'){muted=!muted;for(const b of document.querySelectorAll('[data-act=mute]')){b.setAttribute('aria-pressed',muted);b.textContent=muted?'MUTO':'AUDIO'}return}
   if(scene==='home'){if(a==='ok'||a==='start'){sfx.start();if(player||guest)scene='map';else goNick()}}
   else if(scene==='nick'){}
   else if(scene==='rank'){if(a==='up'){RK.off=Math.max(0,RK.off-1)}else if(a==='down'){RK.off=Math.min(Math.max(0,(RK.rows||[]).length-15),RK.off+1)}else if(a==='ok'||a==='start'||a==='pause'){scene='map';sfx.move()}}
