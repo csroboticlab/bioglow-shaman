@@ -23,21 +23,26 @@ body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#14372f 0%,#06110f 6
 .mq small{display:block;font-size:.62em;margin-top:6px;color:var(--gold);text-shadow:0 0 8px rgba(255,201,74,.75)}
 .scr{grid-area:scr;justify-self:center;padding:10px;border-radius:16px;background:#020605;box-shadow:inset 0 0 0 3px #000,0 0 0 3px #26403a,0 0 30px rgba(63,242,208,.12);width:min(94vw - 36px,(100vh - 296px)*.5625,480px);width:min(94vw - 36px,(100dvh - 296px)*.5625,480px)}
 .crt{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#000}
-#nickui{position:absolute;inset:0;z-index:2;container-type:inline-size;display:flex;flex-direction:column;align-items:center;padding:38% 9% 0;gap:2.6cqw;text-align:center}
+#nickui{position:absolute;inset:0;z-index:2;container-type:inline-size;display:flex;flex-direction:column;align-items:center;padding:30% 8% 6%;gap:9px;text-align:center;overflow-y:auto;overscroll-behavior:contain}
+#nickui>*{flex:none}
+#nrw{width:100%;display:flex;flex-direction:column;align-items:center;gap:2.2cqw}
+#nrw[hidden]{display:none}
+#nickui .nor{margin-top:2cqw;color:#9fbdb5}
+#nick::placeholder{color:rgba(159,233,216,.3)}
 #nickui[hidden]{display:none}
 #nickui label{font-size:3.6cqw;color:#8fd4c4}
 #nick{width:100%;font:inherit;font-size:max(16px,6.2cqw);text-align:center;text-transform:uppercase;letter-spacing:.08em;padding:3cqw 2cqw;border-radius:2.4cqw;border:2px solid #3ff2d0;background:rgba(2,16,14,.85);color:#eafffb;box-shadow:0 0 16px rgba(63,242,208,.35);outline:none}
 #nick:focus{border-color:#ffc94a}
-#nickui .nh{margin:0;font-size:3.1cqw;line-height:1.7;color:#9fbdb5}
-#nerr{margin:0;min-height:3.6cqw;font-size:3.3cqw;line-height:1.6;color:#ff9f7a}
+#nickui .nh{margin:0;font-size:2.9cqw;line-height:1.7;color:#9fbdb5}
+#nerr{margin:0;min-height:3cqw;font-size:3.3cqw;line-height:1.6;color:#ff9f7a}
 #nickui button{font-size:3.6cqw;min-height:44px;padding:0 4cqw;border-radius:2.4cqw}
 #nok{width:100%;background:linear-gradient(#3ff2d0,#18a88e);color:#04201a;box-shadow:0 4px 0 #0b5446}
 #nok:disabled{opacity:.6}
-#nrecent{display:flex;flex-wrap:wrap;justify-content:center;gap:2cqw;max-height:24cqw;overflow:auto}
+#nrecent{display:flex;flex-wrap:wrap;justify-content:center;gap:2cqw;max-height:calc(100px + 4cqw);overflow-y:auto;padding:1cqw}
 #nrecent:empty{display:none}
-#nrecent button{background:rgba(63,242,208,.12);color:#cfeee6;border:1px solid rgba(63,242,208,.4);min-height:40px;font-size:3.3cqw}
+#nrecent button{background:rgba(255,201,74,.12);color:#ffe3a0;border:1px solid rgba(255,201,74,.55);min-height:44px;font-size:3.5cqw}
 #nickui .nl{margin:1cqw 0 0;font-size:3.1cqw;color:#8fd4c4}
-#nguest{background:transparent;color:#8fb5ab;border:1px solid rgba(143,181,171,.4)}
+#nguest{background:transparent;color:#8fb5ab;border:1px solid rgba(143,181,171,.4);margin-top:1cqw}
 .crt canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
 .crt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.5))}
 .dpad{grid-area:dpad;display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);gap:2px;justify-self:start}
@@ -163,13 +168,12 @@ body{background:radial-gradient(120% 80% at 50% 0%,rgba(20,58,44,.55) 0%,rgba(4,
   <div class="mq" aria-hidden="true">BIOGLOW SHAMAN<small>POLARIS</small></div>
   <div class="scr"><div class="crt"><canvas id="cv" aria-label="Schermo di gioco Bioglow Shaman: Polaris" role="img"></canvas>
     <form id="nickui" hidden autocomplete="off">
-      <label for="nick">SCEGLI IL TUO NICKNAME</label>
-      <input id="nick" maxlength="12" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" inputmode="text">
-      <p class="nh">Da 3 a 12 caratteri: lettere, numeri e _<br>Usa un soprannome, non il tuo nome vero.</p>
+      <div id="nrw" hidden><p class="nl">HAI GIÀ GIOCATO QUI? TOCCA IL TUO NOME</p><div id="nrecent"></div><p class="nl nor">OPPURE CREA UN NUOVO NICKNAME</p></div>
+      <label for="nick" id="nlab">SCEGLI IL TUO NICKNAME</label>
+      <input id="nick" maxlength="12" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" inputmode="text" placeholder="NICKNAME">
       <p id="nerr" role="alert"></p>
       <button id="nok" type="submit">CONFERMA</button>
-      <p class="nl" id="nrl" hidden>OPPURE RIPRENDI CON:</p>
-      <div id="nrecent"></div>
+      <p class="nh">Da 3 a 12 caratteri: lettere, numeri e _ · Usa un soprannome, non il tuo nome vero.</p>
       <button id="nguest" type="button">GIOCA SENZA CLASSIFICA</button>
     </form></div></div>
   <div class="dpad" aria-label="Direzioni">
@@ -842,11 +846,11 @@ tpad.addEventListener('click',()=>setPad(document.documentElement.classList.cont
 if(TOUCH){let on=false;try{on=localStorage.getItem('bsp_pad')==='1'}catch(e){}setPad(on)}
 
 /* ---------- nickname ---------- */
-const nui=document.getElementById('nickui'),nin=document.getElementById('nick'),nerr=document.getElementById('nerr'),nok=document.getElementById('nok'),nrec=document.getElementById('nrecent'),nrl=document.getElementById('nrl');
+const nui=document.getElementById('nickui'),nin=document.getElementById('nick'),nerr=document.getElementById('nerr'),nok=document.getElementById('nok'),nrec=document.getElementById('nrecent');
 const NERR={NICK_TAKEN:'NICKNAME GIÀ USATO DA QUALCUN ALTRO: SCEGLINE UN ALTRO',NICK_BANNED:'NICKNAME NON ADATTO: SCEGLINE UN ALTRO',NICK_FORMAT:'DA 3 A 12 CARATTERI: LETTERE, NUMERI E _'};
 function goNick(){scene='nick';nerr.textContent='';nin.value='';nok.disabled=false;nrec.replaceChildren();
   for(const p of profiles){const b=document.createElement('button');b.type='button';b.textContent=p.nickname;b.addEventListener('click',()=>{setPlayer(p);ac();sfx.start();toast='BENTORNATO '+p.nickname+'!';toastT=2.2;scene='map'});nrec.appendChild(b)}
-  nrl.hidden=!profiles.length;nui.hidden=false;setTimeout(()=>{try{nin.focus()}catch(e){}},60)}
+  $('nrw').hidden=!profiles.length;$('nlab').hidden=!!profiles.length;nui.hidden=false;nui.scrollTop=0;if(!TOUCH)setTimeout(()=>{try{nin.focus()}catch(e){}},60)}
 nin.addEventListener('input',()=>{const v=nin.value.toUpperCase().replace(/[^A-Z0-9_]/g,'').slice(0,12);if(v!==nin.value)nin.value=v;nerr.textContent=''});
 nui.addEventListener('submit',async e=>{e.preventDefault();ac();const n=nin.value.toUpperCase();
   if(!/^[A-Z0-9_]{3,12}$/.test(n)){nerr.textContent=NERR.NICK_FORMAT;sfx.no();return}
