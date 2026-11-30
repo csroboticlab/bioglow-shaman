@@ -66,13 +66,22 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 }
 /* fantasia bio-tech: foglie, DNA, circuiti, ingranaggi e radici luminose */
 body{background:radial-gradient(120% 80% at 50% 0%,rgba(20,58,44,.55) 0%,rgba(4,14,10,.94) 65%),var(--pat,none) 0 0/320px 320px,#07140f}
-.cab{background:linear-gradient(170deg,rgba(14,40,30,.35),rgba(6,20,14,.62) 75%),var(--pat,none) 0 0/240px 240px,#1d4334;box-shadow:0 0 0 2px #3f7a52,0 0 0 5px rgba(8,22,16,.9),0 0 70px rgba(95,255,180,.16),0 30px 60px rgba(0,0,0,.6)}
+.cab{background:
+  linear-gradient(115deg,transparent 0 14%,rgba(255,201,74,.9) 14% 15.4%,transparent 15.4% 16.6%,rgba(95,255,192,.9) 16.6% 18%,transparent 18% 19.2%,rgba(42,157,143,.9) 19.2% 20.6%,transparent 20.6%),
+  linear-gradient(115deg,transparent 0 79.4%,rgba(42,157,143,.9) 79.4% 80.8%,transparent 80.8% 82%,rgba(95,255,192,.9) 82% 83.4%,transparent 83.4% 84.6%,rgba(255,201,74,.9) 84.6% 86%,transparent 86%),
+  linear-gradient(180deg,rgba(4,12,8,.42),rgba(4,12,8,.62)),
+  var(--pix,none) 0 0/96px 96px,#0f2219;
+  border-radius:22px 22px 14px 14px;
+  box-shadow:0 0 0 3px #5fffc0,0 0 18px 3px rgba(95,255,192,.4),0 0 0 8px #07120c,0 0 0 10px #2c4a3a,0 30px 70px rgba(0,0,0,.7)}
+.scr{background:#030806;box-shadow:inset 0 0 0 3px #000,0 0 0 4px #24332c,0 0 0 8px #0a1410,0 0 0 9px #3a5a48,0 0 34px rgba(95,255,192,.18)}
+.coin{display:none}
 .mq{background:linear-gradient(180deg,rgba(9,30,22,.92),rgba(4,16,12,.95));box-shadow:inset 0 0 0 2px #3f7a52,inset 0 0 26px rgba(95,255,180,.25)}
 .side{display:none}
 @media (hover:hover) and (min-width:760px) and (min-height:600px){
   .cab{grid-template-columns:auto auto auto;grid-template-areas:"mq mq mq" "dpad scr btns" "hint hint hint";gap:12px 22px;padding:12px 22px 14px}
   .scr{width:min((100vh - 190px)*.5625,560px);width:min((100dvh - 190px)*.5625,560px)}
   .btns{flex-direction:column-reverse}
+  .coin{order:-1}
 }
 /* telefono: schermo di gioco il più grande possibile */
 .top{display:none}
@@ -99,8 +108,16 @@ body{background:radial-gradient(120% 80% at 50% 0%,rgba(20,58,44,.55) 0%,rgba(4,
 @media (hover:hover) and (min-width:1180px) and (min-height:600px){
   body{align-items:center;gap:clamp(16px,2.2vw,40px);height:100vh;height:100dvh;overflow:hidden;padding:16px}
   .hint{display:none}
-  .cab{flex:none;grid-template-areas:"mq mq mq" "dpad scr btns";padding:12px 22px 16px}
-  .scr{width:min((100vh - 150px)*.5625,600px);width:min((100dvh - 150px)*.5625,600px)}
+  .cab{flex:none;grid-template-areas:"dpad scr btns";padding:16px 24px}
+  .cab .mq{display:none}
+  .scr{width:min((100vh - 92px)*.5625,720px);width:min((100dvh - 92px)*.5625,720px)}
+  .btns{gap:18px}
+  .coin{display:grid;place-items:center;gap:6px;width:58px;padding:10px 0;border-radius:8px;background:linear-gradient(#2a3a33,#121b17);box-shadow:inset 0 0 0 2px #3a5a48,0 3px 0 #050a08;font:6px/1.5 'Press Start 2P',monospace;color:#ffc94a;text-align:center}
+  .coin span{display:block;width:6px;height:22px;border-radius:3px;background:#000;box-shadow:0 0 8px 2px rgba(255,140,60,.75),inset 0 0 0 1px #ff9f4a}
+  .brand{text-align:center;padding:18px 14px}
+  .brand h1{margin:0;font:clamp(18px,1.7vw,26px)/1.25 'Press Start 2P',monospace;color:#eafffb;text-shadow:0 0 8px #3ff2d0,0 0 22px rgba(63,242,208,.6)}
+  .brand h1 span{display:block;margin-top:10px;font-size:.6em;color:#ffc94a;text-shadow:0 0 10px rgba(255,159,46,.8)}
+  .brand p{margin:10px 0 0;font:8px/1.6 'Press Start 2P',monospace;color:#8fd4c4}
   .side{display:flex;flex-direction:column;gap:14px;flex:0 1 330px;min-width:200px;max-height:calc(100dvh - 32px);font:15px/1.5 'Chakra Petch',system-ui,sans-serif;color:#d7f5e8}
   .card{background:linear-gradient(160deg,rgba(12,36,27,.88),rgba(5,16,12,.92));border:1px solid rgba(95,255,180,.28);border-radius:14px;padding:16px 18px;box-shadow:0 0 30px rgba(95,255,180,.06),inset 0 1px 0 rgba(255,255,255,.05)}
   .side h2{margin:0 0 12px;font:12px/1.4 'Press Start 2P',monospace;color:#5fffc0;text-shadow:0 0 8px rgba(95,255,180,.55);display:flex;align-items:center;gap:10px}
@@ -125,6 +142,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,rgba(20,58,44,.55) 0%,rgba(4,
   #keys dt{margin:0}#keys dd{margin:0;color:#c9e6da}
   kbd{display:inline-block;min-width:2.2em;text-align:center;font:9px/1 'Press Start 2P',monospace;color:#07140f;background:#cfeee6;border-radius:5px;padding:6px 7px;box-shadow:0 3px 0 #5f8a7c}
   #fact{margin:0;min-height:4.5em;transition:opacity .5s}
+  @media (max-height:860px){#lb li:nth-child(n+9){display:none}.brand{padding:12px}.brand p{display:none}}
   .cred{margin:auto 0 0;text-align:center;font:8px/1.8 'Press Start 2P',monospace;color:#6f9c91}
 }
 @media (max-width:360px){.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.a{width:60px;height:60px}}
@@ -132,6 +150,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,rgba(20,58,44,.55) 0%,rgba(4,
 </head>
 <body>
 <aside class="side" aria-label="Classifica dal vivo">
+  <section class="card brand"><h1>BIOGLOW<br>SHAMAN<span>POLARIS</span></h1><p>INSERT COIN, SAVE THE PLANET</p></section>
   <section class="card"><h2>CLASSIFICA <span class="live">LIVE</span></h2><ol id="lb"></ol><p class="muted" id="lbst">Caricamento...</p></section>
   <section class="card me"><h2>GIOCATORE</h2><b id="menick">OSPITE</b><span id="merank" class="muted"></span></section>
 </aside>
@@ -167,6 +186,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,rgba(20,58,44,.55) 0%,rgba(4,
       <button class="p" data-act="mute" id="mute" aria-pressed="false">AUDIO</button>
     </div>
     <button class="a" data-act="ok" aria-label="Conferma">A</button>
+    <div class="coin" aria-hidden="true"><span></span>INSERT<br>COIN</div>
   </div>
   <p class="hint">FRECCE / WASD muovi · INVIO start · P pausa · M audio</p>
 </main>
@@ -772,6 +792,17 @@ function musicStop(){mStep=0}
 <g fill='#4fe0a6'><circle cx='150' cy='108' r='3.2'/><circle cx='206' cy='160' r='3.2'/><circle cx='76' cy='104' r='3.2'/><circle cx='8' cy='118' r='3.2'/><circle cx='150' cy='60' r='3.2'/></g>
 <g stroke='#8cffd0' stroke-width='1.3' fill='none' opacity='.7'><path d='M226 0C224 30 232 52 222 84M224 36C232 46 238 52 240 62M222 66C214 74 210 80 210 92'/></g>
 </svg>`;
+  {const N=24,g=Array.from({length:N},()=>Array(N).fill(''));const put=(x,y,c)=>{if(x>=0&&y>=0&&x<N&&y<N&&c!=='.')g[y][x]=c};
+   const LEAF=['...G...','..GLG..','.GLLLG.','GLLGLLG','GLLGLLG','.GLGLG.','..GGG..','...b...'];
+   LEAF.forEach((r,y)=>[...r].forEach((c,x)=>{put(1+x,13+y,c);put(10+x,2+y,c==='G'?'O':c==='L'?'o':c)}));
+   for(let y=0;y<N;y++){const d=Math.round(Math.sin(y/N*Math.PI*2)*2.4);put(19+d,y,'Y');put(19-d,y,'y');if(y%4===2)for(let x=Math.min(19+d,19-d)+1;x<Math.max(19+d,19-d);x++)put(x,y,'r')}
+   for(let x=1;x<8;x++)put(x,2,'c');for(let y=2;y<9;y++)put(7,y,'c');put(7,9,'T');put(8,9,'T');put(7,10,'T');put(8,10,'T');put(1,2,'T');
+   for(let x=11;x<17;x++)put(x,20,'c');for(let y=14;y<20;y++)put(11,y,'c');put(16,20,'T');put(11,13,'T');
+   [[4,6],[22,11],[14,10],[3,22],[21,22]].forEach(([x,y])=>put(x,y,'s'));
+   const P={G:'#2f7a45',L:'#5fbf5a',O:'#6d7f3c',o:'#9fb04c',b:'#3b2a18',Y:'#e0c35a',y:'#b0963e',r:'#6f6330',c:'#1f6f58',T:'#4fe0a6',s:'#bfffe8'};
+   let rects='';g.forEach((row,y)=>row.forEach((c,x)=>{if(c)rects+=`<rect x='${x*4}' y='${y*4}' width='4' height='4' fill='${P[c]}'/>`}));
+   const pix=`<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' shape-rendering='crispEdges'><rect width='96' height='96' fill='#0f2219'/>${rects}</svg>`;
+   document.documentElement.style.setProperty('--pix',`url("data:image/svg+xml,${encodeURIComponent(pix)}")`)}
   document.documentElement.style.setProperty('--pat',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
 }
 
