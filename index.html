@@ -6,7 +6,7 @@
 <title>Bioglow Shaman: Polaris</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 /* VOICE: arcade da sala giochi, giocoso e luminoso, per ragazzi allo stand di robotica
    IDEA: un vero cabinato anni '80: marquee illuminata, schermo CRT, pannello comandi
@@ -64,6 +64,11 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
   .scr{width:min((100vh - 44px)*.5625,46vw);width:min((100dvh - 44px)*.5625,46vw)}
   .btns{flex-direction:column}
 }
+/* fantasia bio-tech: foglie, DNA, circuiti, ingranaggi e radici luminose */
+body{background:radial-gradient(120% 80% at 50% 0%,rgba(20,58,44,.55) 0%,rgba(4,14,10,.94) 65%),var(--pat,none) 0 0/320px 320px,#07140f}
+.cab{background:linear-gradient(170deg,rgba(14,40,30,.35),rgba(6,20,14,.62) 75%),var(--pat,none) 0 0/240px 240px,#1d4334;box-shadow:0 0 0 2px #3f7a52,0 0 0 5px rgba(8,22,16,.9),0 0 70px rgba(95,255,180,.16),0 30px 60px rgba(0,0,0,.6)}
+.mq{background:linear-gradient(180deg,rgba(9,30,22,.92),rgba(4,16,12,.95));box-shadow:inset 0 0 0 2px #3f7a52,inset 0 0 26px rgba(95,255,180,.25)}
+.side{display:none}
 @media (hover:hover) and (min-width:760px) and (min-height:600px){
   .cab{grid-template-columns:auto auto auto;grid-template-areas:"mq mq mq" "dpad scr btns" "hint hint hint";gap:12px 22px;padding:12px 22px 14px}
   .scr{width:min((100vh - 190px)*.5625,560px);width:min((100dvh - 190px)*.5625,560px)}
@@ -90,10 +95,46 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
   html.nopad .scr{width:min((100vh - 64px)*.5625,90vw);width:min((100dvh - 64px)*.5625,90vw)}
   .top .tt{font-size:0}.top .tt::after{content:'GIOCA IN VERTICALE';font-size:9px;color:#ffc94a}
 }
+/* PC 16:9: sala giochi con pannelli laterali */
+@media (hover:hover) and (min-width:1180px) and (min-height:600px){
+  body{align-items:center;gap:clamp(16px,2.2vw,40px);height:100vh;height:100dvh;overflow:hidden;padding:16px}
+  .hint{display:none}
+  .cab{flex:none;grid-template-areas:"mq mq mq" "dpad scr btns";padding:12px 22px 16px}
+  .scr{width:min((100vh - 150px)*.5625,600px);width:min((100dvh - 150px)*.5625,600px)}
+  .side{display:flex;flex-direction:column;gap:14px;flex:0 1 330px;min-width:200px;max-height:calc(100dvh - 32px);font:15px/1.5 'Chakra Petch',system-ui,sans-serif;color:#d7f5e8}
+  .card{background:linear-gradient(160deg,rgba(12,36,27,.88),rgba(5,16,12,.92));border:1px solid rgba(95,255,180,.28);border-radius:14px;padding:16px 18px;box-shadow:0 0 30px rgba(95,255,180,.06),inset 0 1px 0 rgba(255,255,255,.05)}
+  .side h2{margin:0 0 12px;font:12px/1.4 'Press Start 2P',monospace;color:#5fffc0;text-shadow:0 0 8px rgba(95,255,180,.55);display:flex;align-items:center;gap:10px}
+  .side h2 .live{font-size:8px;color:#07140f;background:#ff6b6b;padding:4px 6px;border-radius:4px;text-shadow:none;animation:blink 1.6s steps(2) infinite}
+  @keyframes blink{50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.side h2 .live{animation:none}}
+  #lb{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  #lb li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.03);font-variant-numeric:tabular-nums}
+  #lb li.me{background:rgba(95,255,180,.16);outline:1px solid rgba(95,255,180,.5)}
+  #lb .ps{font:10px 'Press Start 2P',monospace;text-align:center;color:#9fbdb5}
+  #lb li:nth-child(1) .ps{color:#ffd166}#lb li:nth-child(2) .ps{color:#dfe8ff}#lb li:nth-child(3) .ps{color:#e0a070}
+  #lb .nk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;letter-spacing:.03em}
+  #lb .pt{font-weight:600;color:#ffd166;white-space:nowrap}
+  .muted{margin:8px 0 0;color:#8fb5ab;font-size:14px}
+  .me{display:grid;gap:2px}
+  .me b{font:12px/1.6 'Press Start 2P',monospace;color:#ffc94a}
+  .lvl{display:flex;align-items:center;gap:14px}
+  .lvl canvas{width:64px;height:64px;image-rendering:pixelated;flex:none;filter:drop-shadow(0 0 10px rgba(95,255,180,.35))}
+  .lvl b{display:block;font:11px/1.6 'Press Start 2P',monospace;color:var(--lc,#5fffc0)}
+  .lvl span{color:#b9d8cc}
+  #keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;margin:0;align-items:center}
+  #keys dt{margin:0}#keys dd{margin:0;color:#c9e6da}
+  kbd{display:inline-block;min-width:2.2em;text-align:center;font:9px/1 'Press Start 2P',monospace;color:#07140f;background:#cfeee6;border-radius:5px;padding:6px 7px;box-shadow:0 3px 0 #5f8a7c}
+  #fact{margin:0;min-height:4.5em;transition:opacity .5s}
+  .cred{margin:auto 0 0;text-align:center;font:8px/1.8 'Press Start 2P',monospace;color:#6f9c91}
+}
 @media (max-width:360px){.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.a{width:60px;height:60px}}
 </style>
 </head>
 <body>
+<aside class="side" aria-label="Classifica dal vivo">
+  <section class="card"><h2>CLASSIFICA <span class="live">LIVE</span></h2><ol id="lb"></ol><p class="muted" id="lbst">Caricamento...</p></section>
+  <section class="card me"><h2>GIOCATORE</h2><b id="menick">OSPITE</b><span id="merank" class="muted"></span></section>
+</aside>
 <main class="cab">
   <div class="top">
     <button class="p" type="button" id="tpause">II PAUSA</button>
@@ -129,6 +170,12 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
   </div>
   <p class="hint">FRECCE / WASD muovi · INVIO start · P pausa · M audio</p>
 </main>
+<aside class="side" aria-label="Informazioni di gioco">
+  <section class="card"><h2>LIVELLO</h2><div class="lvl"><canvas id="lvic" width="16" height="16"></canvas><div><b id="lvn">MAPPA</b><span id="lvt">Scegli un livello</span></div></div></section>
+  <section class="card"><h2>COMANDI</h2><dl id="keys"></dl></section>
+  <section class="card"><h2>LO SAPEVI?</h2><p id="fact"></p></section>
+  <p class="cred">POWERED BY<br>CIVITAS SOLIS ROBOTIC LAB</p>
+</aside>
 <script>
 {
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
@@ -155,7 +202,7 @@ let profiles=jget('bsp_profiles',[]),player=profiles.find(p=>p.id===jget('bsp_cu
 function setPlayer(p){player=p;guest=!p;jset('bsp_cur',p?p.id:'');if(p){profiles=[p,...profiles.filter(q=>q.id!==p.id)].slice(0,12);jset('bsp_profiles',profiles)}}
 async function flushPending(){const q=jget('bsp_pending',[]);if(!q.length)return;const left=[];for(const it of q){try{await rpc('submit_score',{p_id:it.id,p_secret:it.secret,p_level:it.level,p_score:it.score})}catch(e){if(!e.server)left.push(it)}}jset('bsp_pending',left)}
 function submitScore(res,level,score){if(!player||score<=0){res.net=player?'':'OSPITE';return}const it={id:player.id,secret:player.secret,level,score};res.net='INVIO...';
-  rpc('submit_score',{p_id:it.id,p_secret:it.secret,p_level:level,p_score:score}).then(r=>{res.net='TOT '+pad(r.total,6);flushPending()})
+  rpc('submit_score',{p_id:it.id,p_secret:it.secret,p_level:level,p_score:score}).then(r=>{res.net='TOT '+pad(r.total,6);flushPending();if(typeof sideRank==='function')sideRank()})
   .catch(e=>{if(e.message==='BAD_PLAYER'){profiles=profiles.filter(q=>q.id!==it.id);jset('bsp_profiles',profiles);if(player&&player.id===it.id){player=null;guest=false;jset('bsp_cur','')}res.net='NICK DA RIFARE'}else if(e.server){res.net='NON SALVATO'}else{res.net='IN ATTESA DI RETE';const q=jget('bsp_pending',[]);q.push(it);jset('bsp_pending',q.slice(-40))}})}
 flushPending();
 
@@ -705,6 +752,56 @@ function end(win){
   else{sfx.over();scene='over';menu={items:['RIPROVA','MAPPA','HOME'],sel:0}}
 }
 function musicStop(){mStep=0}
+
+/* ---------- fantasia bio-tech del cabinato ---------- */
+{
+  const dots=[];for(let y=14;y<96;y+=8)for(let x=150;x<250;x+=8){const r=(1.6+((x+y)%5)*.35).toFixed(1);dots.push(`<circle cx='${x}' cy='${y}' r='${r}'/>`)}
+  let dna1='M84 14',dna2='M84 14',rungs='';for(let y=14;y<=174;y+=10){const a=(y-14)/80*Math.PI*2,x1=84+Math.sin(a)*16,x2=84-Math.sin(a)*16;dna1+=` L${x1.toFixed(1)} ${y}`;dna2+=` L${x2.toFixed(1)} ${y}`;if(y%20===10)rungs+=`<line x1='${x1.toFixed(1)}' y1='${y}' x2='${x2.toFixed(1)}' y2='${y}'/>`}
+  let teeth='';for(let i=0;i<12;i++)teeth+=`<rect x='-5' y='-44' width='10' height='12' transform='rotate(${i*30})'/>`;
+  const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'>
+<rect width='240' height='240' fill='#21483a'/>
+<g fill='#2b5a44'>${dots.join('')}</g>
+<g fill='#173528' opacity='.8'><path d='M14 20c10-8 24-4 26 6s-10 16-20 12-12-12-6-18z'/><path d='M44 52c6-5 15-2 16 4s-6 10-12 8-8-7-4-12z'/><path d='M20 70c5-4 12-2 13 3s-5 8-10 6-6-5-3-9z'/></g>
+<g transform='translate(160 178)' fill='#183a2c'><circle r='34' fill='none' stroke='#183a2c' stroke-width='10'/>${teeth}<circle r='12' fill='#21483a' stroke='#183a2c' stroke-width='5'/></g>
+<path d='M-6 240C-10 170 40 130 104 142C96 200 56 236-6 240Z' fill='#2f6e47'/><path d='M-2 236C30 200 60 170 98 146' stroke='#22573a' stroke-width='3' fill='none'/>
+<path d='M32 212l-10-22M54 192l-8-26M74 172l-2-22' stroke='#22573a' stroke-width='2'/>
+<path d='M240 118C206 128 190 168 204 214C238 196 248 160 240 118Z' fill='#6d7f3c'/><path d='M238 122C222 150 212 180 206 210' stroke='#556430' stroke-width='2.5' fill='none'/>
+<path d='M118 96C100 70 112 40 140 30C150 58 142 84 118 96Z' fill='#3b7d3f'/><path d='M120 92C126 70 132 52 138 34' stroke='#2c6431' stroke-width='2' fill='none'/>
+<g stroke='#c9b04c' stroke-width='3' fill='none' stroke-linejoin='round'><path d='${dna1}'/><path d='${dna2}' stroke='#a8933e'/><g stroke-width='2'>${rungs}</g></g>
+<g stroke='#4fe0a6' stroke-width='1.6' fill='none' opacity='.8'><path d='M150 108h38l18 18v34'/><path d='M8 118h30l14-14h24'/><path d='M190 20v26l-14 14h-26'/></g>
+<g fill='#4fe0a6'><circle cx='150' cy='108' r='3.2'/><circle cx='206' cy='160' r='3.2'/><circle cx='76' cy='104' r='3.2'/><circle cx='8' cy='118' r='3.2'/><circle cx='150' cy='60' r='3.2'/></g>
+<g stroke='#8cffd0' stroke-width='1.3' fill='none' opacity='.7'><path d='M226 0C224 30 232 52 222 84M224 36C232 46 238 52 240 62M222 66C214 74 210 80 210 92'/></g>
+</svg>`;
+  document.documentElement.style.setProperty('--pat',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+}
+
+/* ---------- pannelli laterali (PC 16:9) ---------- */
+const sideOn=()=>matchMedia('(hover:hover) and (min-width:1180px) and (min-height:600px)').matches;
+const $=id=>document.getElementById(id);
+const ALLFACTS=[...FACTS,...FACTS2,...FACTS3,...FACTS4,...FACTS5];let factI=R(ALLFACTS.length),lastCtx='',lastNick='';
+const KEYS={menu:[['FRECCE','scegli'],['INVIO','conferma'],['ESC','indietro'],['M','audio']],
+  1:[['FRECCE','gira il drone'],['WASD','in alternativa'],['P','pausa'],['M','audio']],
+  2:[['FRECCE','vola'],['WASD','in alternativa'],['P','pausa'],['M','audio']],
+  3:[['FRECCE','gira nel labirinto'],['WASD','in alternativa'],['P','pausa'],['M','audio']],
+  4:[['MOUSE','mira'],['CLIC','spruzza acqua'],['FRECCE','mira da tastiera'],['SPAZIO','spruzza'],['P','pausa']],
+  5:[['FRECCE','muovi lo Sciamano'],['1 - 4','scegli l\'elemento'],['SPAZIO','elemento successivo'],['P','pausa']],
+  nick:[['TASTIERA','scrivi il nickname'],['INVIO','conferma'],['ESC','torna alla home']]};
+function drawIcon(ic){const c=$('lvic'),x=c.getContext('2d');x.clearRect(0,0,16,16);x.imageSmoothingEnabled=false;x.drawImage(ic,0,0)}
+function showFact(){const f=$('fact');f.style.opacity=0;setTimeout(()=>{factI=(factI+1)%ALLFACTS.length;f.textContent=ALLFACTS[factI];f.style.opacity=1},500)}
+async function sideRank(){if(!sideOn())return;try{const rows=await rpc('get_leaderboard',{p_limit:10});const lb=$('lb');lb.replaceChildren();
+    for(const r of rows){const li=document.createElement('li');if(player&&r.nickname===player.nickname)li.className='me';
+      for(const [cl,tx] of [['ps',String(r.pos)],['nk',String(r.nickname)],['pt',String(r.total).padStart(6,'0')]]){const sp=document.createElement('span');sp.className=cl;sp.textContent=tx;li.appendChild(sp)}lb.appendChild(li)}
+    $('lbst').textContent=rows.length?'Punti totali dei 5 livelli':'Ancora nessun punteggio: sii il primo!';
+    if(player){const me=await rpc('get_player_rank',{p_id:player.id});$('merank').textContent=me&&me[0]?`${me[0].pos}° posto su ${me[0].players} · ${String(me[0].total).padStart(6,'0')} punti`:'Gioca un livello per entrare in classifica'}
+  }catch(e){$('lbst').textContent='Classifica non raggiungibile: disponibile nella versione online del gioco.'}}
+function sideTick(){if(!sideOn())return;
+  const lv=(scene==='play'||scene==='pause'||scene==='brief'||scene==='win'||scene==='over')?cur:0,ctxK=scene==='nick'?'nick':lv?String(lv):'menu';
+  if(ctxK!==lastCtx){lastCtx=ctxK;const dl=$('keys');dl.replaceChildren();for(const [k,d] of KEYS[ctxK]){const dt=document.createElement('dt'),kb=document.createElement('kbd'),dd=document.createElement('dd');kb.textContent=k;dt.appendChild(kb);dd.textContent=d;dl.append(dt,dd)}
+    const l=lv?LV[lv-1]:null;drawIcon(l?l.ic:MASK);$('lvn').textContent=l?'LV'+lv+' '+l.n:(scene==='nick'?'NUOVO GIOCATORE':'MAPPA');$('lvt').textContent=l?l.t.charAt(0)+l.t.slice(1).toLowerCase():'Scegli un livello e salva la valle';document.querySelector('.lvl').style.setProperty('--lc',l?l.col:'#5fffc0')}
+  const nk=player?player.nickname:guest?'OSPITE':'-';if(nk!==lastNick){lastNick=nk;$('menick').textContent=nk;$('merank').textContent=player?'':guest?'Stai giocando senza classifica':'Premi INVIO e scegli il tuo nickname';sideRank()}}
+if(sideOn()){$('fact').textContent=ALLFACTS[factI];sideTick();sideRank()}
+setInterval(sideTick,400);setInterval(sideRank,20000);setInterval(()=>{if(sideOn())showFact()},14000);
+addEventListener('resize',()=>{if(sideOn()&&!$('fact').textContent){$('fact').textContent=ALLFACTS[factI];lastCtx='';lastNick=''}});
 
 /* ---------- barra superiore (telefono) ---------- */
 document.getElementById('tpause').addEventListener('click',()=>{if(scene==='play'||scene==='pause')act('pause')});
