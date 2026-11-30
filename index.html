@@ -99,6 +99,15 @@ body{background:radial-gradient(120% 80% at 50% 0%,rgba(20,58,44,.55) 0%,rgba(4,
   html.nopad .dpad,html.nopad .btns{display:none}
   html.nopad .scr{padding:4px;border-radius:12px;width:min(100vw - 24px,(100vh - 78px)*.5625);width:min(100vw - 24px,(100dvh - 78px)*.5625)}
 }
+.ovpad{display:none}
+@media (hover:none) and (pointer:coarse){
+  html.padov .crt[data-dpad="1"] .ovpad{display:grid;position:absolute;z-index:3;left:4%;bottom:14%;--k:min(12.5vw,50px);grid-template-columns:repeat(3,var(--k));grid-template-rows:repeat(3,var(--k));gap:3px;opacity:.55;transition:opacity .2s}
+  html.padov .crt[data-dpad="1"] .ovpad:active{opacity:.85}
+  .ovpad .d{background:rgba(14,32,27,.55);border:1px solid rgba(159,233,216,.45);box-shadow:none;border-radius:10px}
+  .ovpad .d svg{width:42%;height:42%;fill:#d9fff4}
+  .ovpad .d.on,.ovpad .d:active{background:rgba(63,242,208,.5);transform:none}
+  .ovpad .hub{margin:28%;background:rgba(14,32,27,.45);box-shadow:none}
+}
 @media (hover:none) and (pointer:coarse) and (orientation:landscape){
   .cab{grid-template-columns:auto auto auto;grid-template-areas:"top top top" "dpad scr btns"}
   .scr{width:min((100vh - 70px)*.5625,46vw);width:min((100dvh - 70px)*.5625,46vw)}
@@ -172,7 +181,13 @@ body{background:radial-gradient(120% 80% at 50% 0%,rgba(20,58,44,.55) 0%,rgba(4,
     <button class="p" type="button" id="tpad" aria-pressed="false">PAD</button>
   </div>
   <div class="mq" aria-hidden="true">BIOGLOW SHAMAN<small>POLARIS</small></div>
-  <div class="scr"><div class="crt"><canvas id="cv" aria-label="Schermo di gioco Bioglow Shaman: Polaris" role="img"></canvas>
+  <div class="scr"><div class="crt" id="crt"><div class="ovpad" aria-label="Direzioni">
+      <button class="d u" data-act="up" aria-label="Su"><svg viewBox="0 0 10 10"><path d="M5 1 9 8H1z"/></svg></button>
+      <button class="d l" data-act="left" aria-label="Sinistra"><svg viewBox="0 0 10 10"><path d="M1 5 8 1v8z"/></svg></button>
+      <span class="hub"></span>
+      <button class="d r" data-act="right" aria-label="Destra"><svg viewBox="0 0 10 10"><path d="M9 5 2 9V1z"/></svg></button>
+      <button class="d dn" data-act="down" aria-label="Giù"><svg viewBox="0 0 10 10"><path d="M5 9 1 2h8z"/></svg></button>
+    </div><canvas id="cv" aria-label="Schermo di gioco Bioglow Shaman: Polaris" role="img"></canvas>
     <form id="nickui" hidden autocomplete="off">
       <div id="nrw" hidden><p class="nl">HAI GIÀ GIOCATO QUI? TOCCA IL TUO NOME</p><div id="nrecent"></div><p class="nl nor">OPPURE CREA UN NUOVO NICKNAME</p></div>
       <label for="nick" id="nlab">SCEGLI IL TUO NICKNAME</label>
@@ -861,9 +876,9 @@ if(sideOn())drawQR();else addEventListener('resize',function f(){if(sideOn()){dr
 
 /* ---------- barra superiore (telefono) ---------- */
 document.getElementById('tpause').addEventListener('click',()=>{if(scene==='play'||scene==='pause')act('pause')});
-const tpad=document.getElementById('tpad');
-function setPad(on){document.documentElement.classList.toggle('nopad',!on);tpad.setAttribute('aria-pressed',on);tpad.textContent=on?'NO PAD':'PAD';try{localStorage.setItem('bsp_pad',on?'1':'0')}catch(e){}}
-tpad.addEventListener('click',()=>setPad(document.documentElement.classList.contains('nopad')));
+const tpad=document.getElementById('tpad'),crtEl=document.getElementById('crt');
+function setPad(on){document.documentElement.classList.add('nopad');document.documentElement.classList.toggle('padov',on);tpad.setAttribute('aria-pressed',on);tpad.textContent=on?'NO PAD':'PAD';try{localStorage.setItem('bsp_pad',on?'1':'0')}catch(e){}}
+tpad.addEventListener('click',()=>setPad(!document.documentElement.classList.contains('padov')));
 if(TOUCH){let on=false;try{on=localStorage.getItem('bsp_pad')==='1'}catch(e){}setPad(on)}
 
 /* ---------- nickname ---------- */
@@ -1115,6 +1130,7 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;DT=dt;toastT=Math.max(0,toastT-dt);
   if(scene==='play'){if(cur===5)updL5(dt);else if(cur===4)updL4(dt);else if(cur===3)updL3(dt);else if(cur===2)updL2(dt);else updL1(dt);if(scene==='play')music()}else if(L&&(scene==='win'||scene==='over')){for(const p of L.fx){p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt}L.fx=L.fx.filter(p=>p.l>0)}
   ctx.setTransform(S,0,0,S,0,0);
+  {const dp=scene==='play'&&(cur===1||cur===3)?'1':'0';if(crtEl.dataset.dpad!==dp)crtEl.dataset.dpad=dp}
   if(scene!=='nick'&&!nui.hidden){nui.hidden=true;try{nin.blur()}catch(e){}}
   if(scene==='home')drawHome();else if(scene==='nick')drawNick();else if(scene==='rank')drawRank();else if(scene==='map')drawMap();else if(scene==='brief')drawBrief();else if(scene==='play')drawPlay();else if(scene==='pause')drawPause();else drawEnd();
   requestAnimationFrame(frame);
